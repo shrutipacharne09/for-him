@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Please be my Valentine? 🤍</title>
+
+<style>
+* { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #fff1f6, #fdecef);
+  overflow-x: hidden;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 2.2rem;
+  color: #444;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  margin-bottom: 40px;
+}
+
+/* Masonry */
+.gallery {
+  column-count: 3;
+  column-gap: 20px;
+  padding: 0 20px 60px;
+}
+
+@media (max-width: 900px) { .gallery { column-count: 2; } }
+@media (max-width: 600px) { .gallery { column-count: 1; } }
+
+/* Cards */
+.card {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.card.show { opacity: 1; transform: translateY(0); }
+
+/* Flip */
+.flip-card { perspective: 1000px; cursor: pointer; }
+.flip-inner {
+  transition: transform 0.9s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.flip-front img { width: 100%; display: block; }
+.flip-front, .flip-back { backface-visibility: hidden; }
+
+.flip-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #fff0f6, #fde2e4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #555;
+  transform: rotateY(180deg);
+}
+
+/* Message card */
+.message {
+  padding: 30px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  background: #fffafc;
+  color: #555;
+}
+
+/* FULL WIDTH VIDEO */
+.video-section {
+  width: 100%;
+  padding: 40px 20px 80px;
+  display: flex;
+  justify-content: center;
+}
+
+.video-section video {
+  width: 90%;
+  max-width: 900px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* Letter */
+.letter {
+  max-width: 700px;
+  margin: 100px auto;
+  padding: 40px;
+  background: #fffafc;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  font-family: "Cursive", sans-serif;
+  line-height: 1.9;
+  color: #444;
+}
+
+/* Final reveal */
+.reveal {
+  text-align: center;
+  margin: 100px 0;
+}
+
+.reveal button {
+  padding: 16px 30px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ffb3c6, #ff8fab);
+  color: white;
+  cursor: pointer;
+}
+
+.reveal h2 {
+  display: none;
+  margin-top: 40px;
+  font-size: 3rem;
+  color: #ff4d6d;
+}
+
+/* Animations */
+@keyframes flyUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music (mobile-friendly) -->
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<h1>Please be my Valentine? 🤍</h1>
+<p class="subtitle">Tap. Flip. Feel.</p>
+
+<div class="gallery">
+
+  <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-front"><img src="photo1.jpg"></div>
+      <div class="flip-back">You feel like home 💗</div>
+    </div>
+  </div>
+
+  <div class="card"><div class="message">💌 You & me, always.</div></div>
+
+  <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-front"><img src="photo2.jpg"></div>
+      <div class="flip-back">Soft love. Real love.</div>
+    </div>
+  </div>
+
+  <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-front"><img src="photo3.jpg"></div>
+      <div class="flip-back">I choose you 🦋</div>
+    </div>
+  </div>
+  
+ <div class="card">
+      <video src="video2.mp4" controls></video>
+    </div>
+  
+    <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-front"><img src="photo4.jpg"></div>
+      <div class="flip-back">You're my favourite feeling 🦋</div>
+    </div>
+  </div>
+  
+    <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-front"><img src="photo5.jpg"></div>
+      <div class="flip-back">This smile lives rent-free in my heart 🦋</div>
+    </div>
+  </div>
+  
+    <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-front"><img src="photo6.jpg"></div>
+      <div class="flip-back">You make my heart feel safe 🦋</div>
+    </div>
+  </div>
+  
+    <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-front"><img src="photo7.jpg"></div>
+      <div class="flip-back">Always & Forever 🦋</div>
+    </div>
+  </div>
+  
+    <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-front"><img src="photo8.jpg"></div>
+      <div class="flip-back">Soft love. Real love. Us. 🦋</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- LANDSCAPE VIDEO -->
+ <div class="card">
+      <video src="video.mp4" controls></video>
+    </div>
+
+<!-- LETTER -->
+<div class="letter">
+  Hey love,<br><br>
+  I made this little space because sometimes words feel heavier than texts.
+  You make life softer, safer, warmer.  
+  Thank you for choosing me, for staying, for being you.  
+  <br><br>
+  I hope this reminds you how deeply you’re loved.
+  <br><br>
+  — Yours 🤍
+</div>
+
+<!-- FINAL REVEAL -->
+<div class="reveal">
+  <button onclick="document.getElementById('love').style.display='block'">
+    Tap once more 💗
+  </button>
+  <h2 id="love">I love you.</h2>
+</div>
+
+<!-- Butterflies -->
+<script>
+setInterval(() => {
+  const b = document.createElement("div");
+  b.innerHTML = "🦋";
+  b.style.position = "fixed";
+  b.style.left = Math.random()*100+"vw";
+  b.style.bottom = "-20px";
+  b.style.fontSize = "24px";
+  b.style.animation = "flyUp 8s linear forwards";
+  document.body.appendChild(b);
+  setTimeout(()=>b.remove(),8000);
+},700);
+</script>
+
+<!-- Hearts -->
+<script>
+setInterval(() => {
+  const h = document.createElement("div");
+  h.innerHTML = "💗";
+  h.style.position = "fixed";
+  h.style.left = Math.random()*100+"vw";
+  h.style.bottom = "-20px";
+  h.style.fontSize = "22px";
+  h.style.animation = "floatUp 7s linear forwards";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},900);
+</script>
+
+<!-- Fade in -->
+<script>
+const cards = document.querySelectorAll(".card");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("show"); });
+},{threshold:0.2});
+cards.forEach(c=>observer.observe(c));
+</script>
+
+<!-- Music unlock -->
+<script>
+document.body.addEventListener("click", () => {
+  document.getElementById("bgm").play();
+},{ once:true });
+</script>
+
+</body>
+</html>
